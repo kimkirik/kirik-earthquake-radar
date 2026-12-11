@@ -1,0 +1,134 @@
+{
+  "source": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter09.pdf",
+  "table": "9.10",
+  "printedPage": 1305,
+  "pdfPage": 95,
+  "pdfSha256": "610dc22ad6485389b6fe6ecfd90e54a30bf056e6266dfb96ea4e9103a5f98708",
+  "checked": "2026-09-11",
+  "temperatureBaseline": "1850–1900",
+  "seaLevelBaseline": "1995–2014",
+  "units": "metres",
+  "tuple": [
+    "lower",
+    "median",
+    "upper"
+  ],
+  "temperatures": [
+    1.5,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rows": {
+    "2050": [
+      [
+        0.16,
+        0.18,
+        0.24
+      ],
+      [
+        0.17,
+        0.2,
+        0.26
+      ],
+      [
+        0.18,
+        0.21,
+        0.27
+      ],
+      [
+        0.19,
+        0.22,
+        0.28
+      ],
+      [
+        0.22,
+        0.25,
+        0.31
+      ]
+    ],
+    "2100": [
+      [
+        0.34,
+        0.44,
+        0.59
+      ],
+      [
+        0.4,
+        0.51,
+        0.69
+      ],
+      [
+        0.5,
+        0.61,
+        0.81
+      ],
+      [
+        0.58,
+        0.7,
+        0.92
+      ],
+      [
+        0.69,
+        0.81,
+        1.05
+      ]
+    ],
+    "commitment2000": [
+      [
+        2,
+        null,
+        3
+      ],
+      [
+        2,
+        null,
+        6
+      ],
+      [
+        4,
+        null,
+        10
+      ],
+      [
+        12,
+        null,
+        16
+      ],
+      [
+        19,
+        null,
+        22
+      ]
+    ],
+    "commitment10000": [
+      [
+        6,
+        null,
+        7
+      ],
+      [
+        8,
+        null,
+        13
+      ],
+      [
+        10,
+        null,
+        24
+      ],
+      [
+        19,
+        null,
+        33
+      ],
+      [
+        28,
+        null,
+        37
+      ]
+    ]
+  },
+  "method": "pypdf extraction from published table; page also visually inspected. No interpolation; null medians retained."
+}

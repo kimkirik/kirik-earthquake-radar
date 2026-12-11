@@ -1,0 +1,32 @@
+{
+  "authorCommit": "5f67ce890f593edf831192b84ea1aee55678e471",
+  "quantiles": [
+    0.05,
+    0.167,
+    0.833,
+    0.95
+  ],
+  "files": {
+    "DeConto_2500_RCP26_quantiles.csv": "ecc7c38cb72e8922ccbcb10dd60f384bbf2dac12478eea194915ff9df9ceba5f",
+    "Bulthuis_2500_RCP26_quantiles.csv": "f2a87d6085ab3e0019eadcada46b550cddf2b852e355c98af67adceac2431dc0",
+    "Lowry_2500_RCP26_quantiles.csv": "a8c1008bac75fbd73cb1559491fc2fc06a7c0014870a60e7e52eaec5d202ff8e",
+    "LARMIP_2500_SSP126_quantiles.csv": "7818660f5dd3186ea6dec2b71f391b38d6b7dc6df9a349ca2df0a512833d8ed5",
+    "Aschwanden_2500_RCP26_quantiles.csv": "1ee32f6b5e56ce66729ff8df5314bdbc8ef1053e575cdee769564255704702a5",
+    "GrIS_AR6_2500_SSP126_quantiles.csv": "8228d57576bbaf9eba561907a401fc65540647a5d942e537a95fd0dcd1571347",
+    "Glaciers_2500_SSP126_quantiles.csv": "693cc069af3bca907e41133c69973212242ed4f0b573c223cb5ed8c5848db488",
+    "THE_2500_RCP26_quantiles.csv": "0b66aabcd72a1841990718b2ce7b97ac268b9abc8f515017fe5831f2d2a8ad3a",
+    "LWS_2500_RCP26_quantiles.csv": "47c781ef88bf443fb6a8894ce23d3ce2bc74bb7d168e5ed9b9c572cd00c99a92",
+    "DeConto_2500_RCP45_quantiles.csv": "9999dcad8e9cc135808b603ae6e87a164fc280d1fc4feb78f51110e14a9e9b51",
+    "Bulthuis_2500_RCP45_quantiles.csv": "c5d1345db391a49327d311918531daba0948e2a5e44bb6acba67329bd8ced424",
+    "Lowry_2500_RCP45_quantiles.csv": "1710e73ffda68d40e11710c549bb6e0ba51c79fd992554c7b1631601545f3e58",
+    "LARMIP_2500_SSP245_quantiles.csv": "f985f5b46c8c827b913db0a6b8ae1b4a1081eae1878bb462bbd31b0d8c996fb0",
+    "Aschwanden_2500_RCP45_quantiles.csv": "ad06ffd800c2d8299d5aa39c2f8c81bb4d7a7d2cd34257ca6c3229d97d0c9b94",
+    "GrIS_AR6_2500_SSP245_quantiles.csv": "456c71c4d4804f474e535a52c6313b24038d355d6aed816e2563939d794f37b0",
+    "Glaciers_2500_SSP245_quantiles.csv": "8b93fa1d701fbc9bd41ea45a04d63726042a9b585f8678c01c8d5017c87cf1e4",
+    "THE_2500_RCP45_quantiles.csv": "79f602589f906ced8c870bd99368a0a4b8aad89f539b454fc29df7c572ad65fe",
+    "LWS_2500_RCP45_quantiles.csv": "8e46d79256e5cfa9c7dce7ed25b5b7770cb8fd7f76427ae0802e4951ffd59347",
+    "knmi23_long_term_projections.csv": "a5d6937583bfbd0b39b6e6f98b56240c9925dfa6679068c11e730b021c0d98e0",
+    "knmi23_long_term_projections_Bonaire.csv": "8c545b8c8cae66804ef7b97814d0616b51fb52f8f02f2424b3e5def93116bbfe",
+    "knmi23_long_term_projections_Saba.csv": "fa3711d311670103616642c6c18b432f6bd53d634def16fcc701afca74f346fb"
+  }
+}

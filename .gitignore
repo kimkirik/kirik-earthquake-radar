@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+dist/
+.vercel/
+.wrangler/
+.sites-runtime/
+.env
+.env.*
+.secrets.json
+*.pem
+.DS_Store
+._*

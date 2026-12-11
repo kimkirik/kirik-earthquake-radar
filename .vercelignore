@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+.wrangler
+tests
+docs
+examples
+build
+drizzle
+scripts
