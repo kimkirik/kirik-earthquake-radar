@@ -138,7 +138,7 @@
   <!-- Top Right Best Accuracy Badge -->
   <g transform="translate(830, 52)">
     <rect width="316" height="58" rx="29" fill="#1b3a2e" fill-opacity="0.92" stroke="#49d39e" stroke-width="2"/>
-    <text x="158" y="36" text-anchor="middle" fill="#a8ffe0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="21" font-weight="900">★ 최고 정확도 · 2026.11.25</text>
+    <text x="158" y="36" text-anchor="middle" fill="#a8ffe0" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="21" font-weight="900">★ 최고 정확도 · 2026.12.14</text>
   </g>
 
   <!-- Bottom Right Seismograph Wave Bar -->
