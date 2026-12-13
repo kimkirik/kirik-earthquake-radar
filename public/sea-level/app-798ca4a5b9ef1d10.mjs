@@ -2209,7 +2209,7 @@ function mountSeaLevel(map, L) {
 				changesOnly,
 				expansionOnly
 			};
-			el("seaLevelChange").textContent = `${year}년 중간값은 2030년보다 ${signed((selected.median - baseline.median) * 100)}cm${year > 2030 ? ` · 직전 5년보다 ${signed((selected.median - previous.median) * 100)}cm` : ""}.`;
+			el("seaLevelChange").textContent = year > 2030 ? `${year}년 중간값은 2030년보다 ${signed((selected.median - baseline.median) * 100)}cm · 직전 5년보다 ${signed((selected.median - previous.median) * 100)}cm.` : `2030년 중간값은 1995–2014 평균 대비 ${selected.median < 0 ? "" : "+"}${number(selected.median)}m (비교 기준 연도).`;
 			stepChangeText = year > yearRange.min ? changesOnly ? `지난 5년 수위 ${signed((selected.median - previous.median) * 100)}cm` : `2030년 대비 수위 ${signed((selected.median - baseline.median) * 100)}cm` : "시작 연도 · 5년 단위로 비교";
 		}
 		if (extraWater) stepChangeText = `가정 +${extraWater}m · 실제 만조 아님`;
