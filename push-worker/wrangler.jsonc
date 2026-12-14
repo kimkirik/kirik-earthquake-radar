@@ -3,7 +3,7 @@
   "main": "src/index.js",
   "compatibility_date": "2026-11-25",
   "triggers": {
-    "crons": ["*/5 * * * *"]
+    "crons": ["*/15 * * * *"]
   },
   "d1_databases": [
     {
