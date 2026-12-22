@@ -80,6 +80,31 @@ async function triggerDispatch(env, fetchImpl = fetch) {
   return { ok: res.ok, status: res.status, body: text.slice(0, 500) };
 }
 
+const OUTLOOK_WARM_INTERVAL_MS = 30 * 60 * 1000;
+let lastOutlookWarmAt = 0;
+
+export async function warmOutlookCache(env, { fetchImpl = fetch, now = Date.now(), force = false } = {}) {
+  const minute = new Date(now).getUTCMinutes();
+  if (!force && lastOutlookWarmAt > 0 && now - lastOutlookWarmAt < OUTLOOK_WARM_INTERVAL_MS) {
+    return { skipped: true, reason: "within_30m_window" };
+  }
+  if (!force && lastOutlookWarmAt === 0 && minute % 30 !== 0) {
+    return { skipped: true, reason: "waiting_for_30m_slot" };
+  }
+  const baseUrl = env.OUTLOOK_URL || (env.DISPATCH_URL ? new URL(env.DISPATCH_URL).origin + "/api/outlook" : "");
+  if (!baseUrl) return { skipped: true, reason: "no_outlook_url" };
+  lastOutlookWarmAt = now;
+  try {
+    const res = await fetchImpl(baseUrl, {
+      headers: { "user-agent": "Earthquake-Radar-Outlook-Warm/1.0", accept: "application/json" },
+      signal: AbortSignal.timeout(25000),
+    });
+    return { warmed: res.ok, status: res.status, cache: res.headers.get("x-vercel-cache") || "" };
+  } catch (err) {
+    return { warmed: false, error: err?.message || "warm_failed" };
+  }
+}
+
 export async function checkAndDispatch(env, { fetchImpl = fetch, testEvents = null, now = Date.now() } = {}) {
   const minMag = Number(env.MIN_ALERT_MAG || 3.5);
   const sinceMs = now - 2 * 60 * 60 * 1000;
@@ -189,6 +214,6 @@ export default {
   },
 
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(checkAndDispatch(env));
+    ctx.waitUntil(Promise.allSettled([checkAndDispatch(env), warmOutlookCache(env)]));
   },
 };
