@@ -91,7 +91,8 @@ export async function warmOutlookCache(env, { fetchImpl = fetch, now = Date.now(
   if (!force && lastOutlookWarmAt === 0 && minute % 30 !== 0) {
     return { skipped: true, reason: "waiting_for_30m_slot" };
   }
-  const baseUrl = env.OUTLOOK_URL || (env.DISPATCH_URL ? new URL(env.DISPATCH_URL).origin + "/api/outlook" : "");
+  const cycle = Math.floor(now / (7 * 86400000));
+  const baseUrl = env.OUTLOOK_URL || (env.DISPATCH_URL ? new URL(env.DISPATCH_URL).origin + "/api/outlook?cycle=" + cycle : "");
   if (!baseUrl) return { skipped: true, reason: "no_outlook_url" };
   lastOutlookWarmAt = now;
   try {
