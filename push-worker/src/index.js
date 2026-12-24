@@ -92,14 +92,23 @@ export async function warmOutlookCache(env, { fetchImpl = fetch, now = Date.now(
     return { skipped: true, reason: "waiting_for_30m_slot" };
   }
   const cycle = Math.floor(now / (7 * 86400000));
-  const baseUrl = env.OUTLOOK_URL || (env.DISPATCH_URL ? new URL(env.DISPATCH_URL).origin + "/api/outlook?cycle=" + cycle : "");
+  const origin = env.DISPATCH_URL ? new URL(env.DISPATCH_URL).origin : "";
+  const baseUrl = env.OUTLOOK_URL || (origin ? origin + "/api/outlook?cycle=" + cycle : "");
   if (!baseUrl) return { skipped: true, reason: "no_outlook_url" };
   lastOutlookWarmAt = now;
   try {
-    const res = await fetchImpl(baseUrl, {
-      headers: { "user-agent": "Earthquake-Radar-Outlook-Warm/1.0", accept: "application/json" },
-      signal: AbortSignal.timeout(25000),
-    });
+    const [res] = await Promise.all([
+      fetchImpl(baseUrl, {
+        headers: { "user-agent": "Earthquake-Radar-Outlook-Warm/1.0", accept: "application/json" },
+        signal: AbortSignal.timeout(25000),
+      }),
+      origin
+        ? fetchImpl(origin + "/api/kma-summary", {
+            headers: { "user-agent": "Earthquake-Radar-Kma-Warm/1.0", accept: "application/json" },
+            signal: AbortSignal.timeout(10000),
+          }).catch(() => null)
+        : Promise.resolve(null),
+    ]);
     return { warmed: res.ok, status: res.status, cache: res.headers.get("x-vercel-cache") || "" };
   } catch (err) {
     return { warmed: false, error: err?.message || "warm_failed" };
